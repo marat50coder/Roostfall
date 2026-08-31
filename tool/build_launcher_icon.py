@@ -17,7 +17,7 @@ from PIL import Image, ImageFilter, ImageEnhance
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "assets/Roostfall_additional_assets/Icon.png")
+SRC = os.path.join(ROOT, "assets/Roostfall_additional_assets/roost_mark.png")
 OUT = os.path.join(ROOT, "assets/launcher")
 
 CANVAS = 432  # 108dp at xxxhdpi

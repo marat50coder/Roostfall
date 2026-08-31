@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "715895709390",
+    "project_id": "roostfall",
+    "storage_bucket": "roostfall.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:715895709390:android:b616515a7fd6494feb7a9f",
+        "android_client_info": {
+          "package_name": "com.roostfall.zenvora"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqad7gjppzz6MGaUjRxZD1rgnNvslb4cc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

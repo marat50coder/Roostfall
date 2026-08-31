@@ -199,7 +199,9 @@ class LoadBar extends StatelessWidget {
         builder: (BuildContext context, BoxConstraints c) {
           return Align(
             alignment: Alignment.centerLeft,
-            child: Container(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 80),
+              curve: Curves.linear,
               width: c.maxWidth * value.clamp(0.0, 1.0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(height),

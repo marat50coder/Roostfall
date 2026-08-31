@@ -81,7 +81,7 @@ class _WebPageState extends State<WebPage> {
                       const Icon(Icons.wifi_off_rounded, size: 48, color: Colors.black45),
                       const SizedBox(height: 12),
                       const Text(
-                        'Could not load the page. Check your connection and try again.',
+                        'This page did not load. Switch on a network and retry.',
                         textAlign: TextAlign.center,
                         style: TextStyle(fontFamily: 'Nunito', fontSize: 16),
                       ),
