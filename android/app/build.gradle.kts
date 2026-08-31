@@ -16,8 +16,8 @@ if (hasKeystore) {
 
 android {
     namespace = "com.roostfall.zenvora"
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    compileSdk = 36
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -30,8 +30,8 @@ android {
 
     defaultConfig {
         applicationId = "com.roostfall.zenvora"
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        minSdk = 24
+        targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

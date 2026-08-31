@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../theme/palette.dart';
-import '../widgets/chrome.dart';
+import '../widgets/panel.dart';
 
 class WebPage extends StatefulWidget {
   const WebPage({super.key, required this.title, required this.url});
@@ -33,7 +33,7 @@ class _WebPageState extends State<WebPage> {
           onPageFinished: (_) {
             if (mounted) setState(() => _loading = false);
           },
-          onWebResourceError: (error) {
+          onWebResourceError: (WebResourceError error) {
             if (mounted) {
               setState(() {
                 _loading = false;
@@ -51,25 +51,22 @@ class _WebPageState extends State<WebPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Palette.panelSolid,
+        backgroundColor: Palette.panel,
         foregroundColor: Palette.cream,
-        title: Text(
-          widget.title,
-          style: const TextStyle(fontFamily: 'Fredoka'),
-        ),
+        title: Text(widget.title, style: const TextStyle(fontFamily: 'Fredoka')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
       body: Stack(
-        children: [
+        children: <Widget>[
           WebViewWidget(controller: _controller),
           if (_loading)
             const ColoredBox(
               color: Colors.white,
               child: Center(
-                child: CircularProgressIndicator(color: Palette.gold),
+                child: CircularProgressIndicator(color: Palette.cash),
               ),
             ),
           if (_error != null && !_loading)
@@ -80,12 +77,8 @@ class _WebPageState extends State<WebPage> {
                   padding: const EdgeInsets.all(24),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.wifi_off_rounded,
-                        size: 48,
-                        color: Colors.black45,
-                      ),
+                    children: <Widget>[
+                      const Icon(Icons.wifi_off_rounded, size: 48, color: Colors.black45),
                       const SizedBox(height: 12),
                       const Text(
                         'Could not load the page. Check your connection and try again.',
@@ -93,10 +86,10 @@ class _WebPageState extends State<WebPage> {
                         style: TextStyle(fontFamily: 'Nunito', fontSize: 16),
                       ),
                       const SizedBox(height: 16),
-                      RfButton(
+                      SlabButton(
                         label: 'Retry',
+                        color: Palette.go,
                         height: 48,
-                        fontSize: 18,
                         onTap: () {
                           setState(() => _error = null);
                           _controller.reload();

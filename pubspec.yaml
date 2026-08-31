@@ -1,7 +1,7 @@
 name: roostfall
-description: Roostfall — guide a white chicken through the night farm and deliver the glowing egg.
+description: Roostfall — send the chicken across the road and cash out before traffic hits.
 publish_to: "none"
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.12.2
@@ -23,11 +23,8 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/launcher/icon_full.png"
-  adaptive_icon_background: "assets/launcher/adaptive_background.png"
-  adaptive_icon_foreground: "assets/launcher/adaptive_foreground.png"
-  adaptive_icon_foreground_inset: 0
-  min_sdk_android: 21
+  image_path: "assets/Roostfall_additional_assets/Icon.png"
+  min_sdk_android: 24
 
 flutter:
   uses-material-design: true
@@ -35,18 +32,19 @@ flutter:
     - assets/Roostfall_additional_assets/Game_Name.webp
     - assets/Roostfall_additional_assets/Vertical_Loading_Screen.webp
     - assets/Roostfall_additional_assets/Horizontal_Loading_Screen.webp
-    - assets/Roostfall_gameplay_assets/Night_Farm_Background_asset.webp
-    - assets/Roostfall_gameplay_assets/Moonlit_Forest_Background_asset.webp
-    - assets/Roostfall_gameplay_assets/Night_Barn_Background_asset.webp
-    - assets/Roostfall_gameplay_assets/Cornfield_Background_asset.webp
-    - assets/Roostfall_gameplay_assets/Abandoned_Windmill_Background_asset.webp
-    - assets/Roostfall_gameplay_assets/Moonlit_Valley_Background_asset.webp
-    - assets/sprites/
+    - assets/Roostfall_gameplay_assets/
     - assets/Roostfall_sounds_assets/
   fonts:
     - family: Fredoka
       fonts:
-        - asset: assets/fonts/Fredoka.ttf
+        - asset: assets/fonts/Fredoka-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Fredoka-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Fredoka-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Fredoka-Bold.ttf
+          weight: 700
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito.ttf

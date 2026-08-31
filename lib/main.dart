@@ -6,11 +6,12 @@ import 'theme/palette.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Palette.night,
+      systemNavigationBarColor: Colors.transparent,
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
@@ -29,9 +30,9 @@ class RoostfallApp extends StatelessWidget {
         brightness: Brightness.dark,
         scaffoldBackgroundColor: Palette.night,
         colorScheme: const ColorScheme.dark(
-          primary: Palette.gold,
-          secondary: Palette.cyan,
-          surface: Palette.panelSolid,
+          primary: Palette.cash,
+          secondary: Palette.go,
+          surface: Palette.panel,
         ),
         fontFamily: 'Nunito',
         useMaterial3: true,

@@ -1,5 +1,4 @@
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/services.dart';
 
 import 'assets.dart';
 import 'save.dart';
@@ -8,47 +7,56 @@ class AudioHub {
   AudioHub._();
   static final AudioHub instance = AudioHub._();
 
-  final Map<String, AudioPlayer> _pool = {};
+  AudioPlayer? _fxSlot;
+  AudioPlayer? _loopSlot;
   bool _ready = false;
 
-  Future<void> init() async {
-    if (_ready) return;
-    _ready = true;
-  }
+  // Players are built on first use so a muted session never spins up the
+  // platform side at all.
+  AudioPlayer get _fx => _fxSlot ??= AudioPlayer();
+  AudioPlayer get _loop => _loopSlot ??= AudioPlayer();
 
-  Future<void> play(String path, {bool sting = false, double volume = 0.42}) async {
-    final store = RoostStore.instance;
-    if (sting && !store.music) return;
-    if (!sting && !store.sfx) return;
+  Future<void> init() async {
+    if (_ready || !RoostStore.instance.soundOn) return;
     try {
-      final player = _pool.putIfAbsent(path, AudioPlayer.new);
-      await player.stop();
-      await player.setVolume(volume);
-      await player.play(AssetSource(path.replaceFirst('assets/', '')));
+      await _fx.setReleaseMode(ReleaseMode.stop);
+      await _loop.setReleaseMode(ReleaseMode.loop);
+      await _loop.setVolume(0.28);
+      _ready = true;
     } catch (_) {}
   }
 
-  void tap() => play(A.sTap, volume: 0.28);
-  void open() => play(A.sOpen, volume: 0.30);
-  void close() => play(A.sClose, volume: 0.30);
-  void coin() => play(A.sCoin, volume: 0.32);
-  void crystal() => play(A.sCrystal, volume: 0.32);
-  void lantern() => play(A.sLantern, volume: 0.30);
-  void repel() => play(A.sRepel, volume: 0.18);
-  void eggBreak() => play(A.sEggBreak, volume: 0.26);
-  void chase() => play(A.sChase, sting: true, volume: 0.34);
-  void victory() => play(A.sVictory, sting: true, volume: 0.36);
-  void defeat() => play(A.sDefeat, sting: true, volume: 0.32);
-  void reward() => play(A.sReward, sting: true, volume: 0.34);
-  void deliver() => play(A.sDeliver, sting: true, volume: 0.34);
+  Future<void> tap() => _one(A.tap, 0.7);
+  Future<void> pick() => _one(A.select, 0.55);
+  Future<void> fail() => _one(A.error, 0.8);
+  Future<void> smash() => _one(A.defeat, 0.9);
+  Future<void> win() => _one(A.victory, 0.85);
+  Future<void> cash() => _one(A.reward, 0.8);
+  Future<void> done() => _one(A.complete, 0.75);
 
-  void buzz() {
-    if (!RoostStore.instance.vibration) return;
-    HapticFeedback.lightImpact();
+  Future<void> startLoop() async {
+    if (!RoostStore.instance.soundOn) return;
+    try {
+      await init();
+      await _loop.stop();
+      await _loop.play(AssetSource(A.menuLoop.replaceFirst('assets/', '')));
+    } catch (_) {}
   }
 
-  void buzzHeavy() {
-    if (!RoostStore.instance.vibration) return;
-    HapticFeedback.mediumImpact();
+  Future<void> hushLoop() async {
+    if (_loopSlot == null) return;
+    try {
+      await _loopSlot!.stop();
+    } catch (_) {}
+  }
+
+  Future<void> _one(String path, double vol) async {
+    if (!RoostStore.instance.soundOn) return;
+    try {
+      await init();
+      await _fx.stop();
+      await _fx.setVolume(vol);
+      await _fx.play(AssetSource(path.replaceFirst('assets/', '')));
+    } catch (_) {}
   }
 }

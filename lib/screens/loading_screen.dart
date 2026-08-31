@@ -7,8 +7,8 @@ import '../core/assets.dart';
 import '../core/audio.dart';
 import '../core/save.dart';
 import '../theme/palette.dart';
-import '../widgets/chrome.dart';
-import 'main_menu_screen.dart';
+import '../widgets/panel.dart';
+import 'start_menu_screen.dart';
 
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});
@@ -44,7 +44,7 @@ class _LoadingScreenState extends State<LoadingScreen>
   @override
   void initState() {
     super.initState();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     SystemChrome.setPreferredOrientations(DeviceOrientation.values);
     _ramp.forward();
     _ramp.addStatusListener((s) {
@@ -64,11 +64,21 @@ class _LoadingScreenState extends State<LoadingScreen>
     await AudioHub.instance.init();
     if (!mounted) return;
     try {
-      await Future.wait([
+      await Future.wait(<Future<void>>[
         precacheImage(const AssetImage(A.loadV), context),
         precacheImage(const AssetImage(A.loadH), context),
-        precacheImage(const AssetImage(A.name), context),
-        precacheImage(const AssetImage(A.bgFarm), context),
+        precacheImage(const AssetImage(A.nameWide), context),
+        precacheImage(const AssetImage(A.chicken), context),
+        precacheImage(const AssetImage(A.chickenDead), context),
+        precacheImage(const AssetImage(A.feathers), context),
+        precacheImage(const AssetImage(A.bgStart), context),
+        precacheImage(const AssetImage(A.bgEnd), context),
+        precacheImage(const AssetImage(A.hatchGray), context),
+        precacheImage(const AssetImage(A.hatchGold), context),
+        precacheImage(const AssetImage(A.barrier), context),
+        precacheImage(const AssetImage(A.tape), context),
+        for (final String car in A.cars)
+          precacheImage(AssetImage(car), context),
       ]);
     } catch (_) {}
     if (!mounted) return;
@@ -86,15 +96,15 @@ class _LoadingScreenState extends State<LoadingScreen>
     _handed = true;
     await Future<void>.delayed(const Duration(milliseconds: 140));
     if (!mounted) return;
-    await SystemChrome.setPreferredOrientations(const [
+    await SystemChrome.setPreferredOrientations(const <DeviceOrientation>[
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
-      PageRouteBuilder(
+      PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 420),
-        pageBuilder: (_, _, _) => const MainMenuScreen(),
+        pageBuilder: (_, _, _) => const StartMenuScreen(),
         transitionsBuilder: (_, animation, _, child) =>
             FadeTransition(opacity: animation, child: child),
       ),
@@ -111,16 +121,16 @@ class _LoadingScreenState extends State<LoadingScreen>
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    final landscape = size.width > size.height;
-    final art = landscape ? A.loadH : A.loadV;
-    final shortest = size.shortestSide;
+    final Size size = MediaQuery.sizeOf(context);
+    final bool landscape = size.width > size.height;
+    final String art = landscape ? A.loadH : A.loadV;
+    final double shortest = size.shortestSide;
 
     return Scaffold(
       backgroundColor: Palette.night,
       body: Stack(
         fit: StackFit.expand,
-        children: [
+        children: <Widget>[
           Image.asset(
             art,
             fit: BoxFit.cover,
@@ -132,7 +142,7 @@ class _LoadingScreenState extends State<LoadingScreen>
               gradient: LinearGradient(
                 begin: Alignment.center,
                 end: Alignment.bottomCenter,
-                colors: [Colors.transparent, Color(0xB3000000)],
+                colors: <Color>[Colors.transparent, Color(0xB3000000)],
               ),
             ),
           ),
@@ -146,11 +156,11 @@ class _LoadingScreenState extends State<LoadingScreen>
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [
+                children: <Widget>[
                   AnimatedBuilder(
-                    animation: Listenable.merge([_ramp, _finish]),
-                    builder: (context, _) {
-                      final value = _finish.value > 0
+                    animation: Listenable.merge(<Listenable>[_ramp, _finish]),
+                    builder: (BuildContext context, _) {
+                      final double value = _finish.value > 0
                           ? _holdAt + (1 - _holdAt) * _finish.value
                           : _progress.value;
                       return LoadBar(value: value, height: shortest * 0.038);
@@ -165,7 +175,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                       fontSize: shortest * 0.046,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
-                      shadows: const [
+                      shadows: const <Shadow>[
                         Shadow(
                           color: Color(0xCC000000),
                           blurRadius: 8,
